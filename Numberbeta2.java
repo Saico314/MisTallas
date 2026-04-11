@@ -8,8 +8,6 @@ public class Numberbeta2 {
         System.out.println("Bienvenido a las apuestas numericas >:}");
         System.out.println("Que opcion elegiras\n");
 
-        do{
-
             System.out.println("Jugar");
             System.out.println("Salir\n");
             Scanner  eleccion = new Scanner(System.in);
@@ -20,70 +18,71 @@ public class Numberbeta2 {
 
             } else if (option.equals("salir")||option.equals("s")){
                 option = "2";
-                break;
 
             }else{
                 System.out.println("Su eleccion es incorrecta\n");
             }
 
-            switch(option) {
-                case "1":
+                switch(option) {
+                    case "1":
 
-                    System.out.println("\nBien juguemos :3\nintroduce un numero");
+                        int oportunidades = 3;
 
-                    int oportunidades = 3;
+                        do{
 
-                    while(oportunidades!=0){
+                            System.out.println("\nBien juguemos :3\nintroduce un numero");
 
-                        System.out.println("tienes "+oportunidades+" oprtunidades");
+                            while(oportunidades!=0){
 
-                        Scanner apuesta = new Scanner(System.in);
-                        int jugada = apuesta.nextInt();
+                                System.out.println("tienes "+oportunidades+" oprtunidades");
 
-                        Random tirada = new Random();
-                        int numero = tirada.nextInt(10);
+                                Scanner apuesta = new Scanner(System.in);
+                                int jugada = apuesta.nextInt();
 
-                         if (jugada == numero) {
+                                Random tirada = new Random();
+                                int numero = tirada.nextInt(10);
 
-                             System.out.println("haz ganado");
-                             System.out.println("el numero era:" + numero + "\n");
-                             break;
+                                if (jugada == numero) {
 
-                         }else{
+                                    System.out.println("haz ganado");
+                                    System.out.println("el numero era:" + numero + "\n");
+                                    oportunidades = 0;
+                                    break;
 
-                            System.out.println("\nadivina que, no haz adivinado jejeje");
-                            System.out.println("el numero era "+numero);
-                            oportunidades--;
-                        }
+                                }else{
 
-                         if(oportunidades == 0) {
+                                    System.out.println("\nadivina que, no haz adivinado jejeje");
+                                    System.out.println("el numero era "+numero);
+                                    oportunidades--;
+                                }
 
-                             System.out.println("tienes "+oportunidades+" oprtunidades");
-                             System.out.println("haz perdido\n");
+                                if(oportunidades == 0) {
 
-                         }
+                                    System.out.println("tienes "+oportunidades+" oprtunidades");
+                                    System.out.println("haz perdido\n");
+                                }
 
-                    }
+                            }
+                            System.out.println("seguiras jugando?\n SI o NO\n");
+                            Scanner entrada = new Scanner(System.in);
+                            String siono = entrada.nextLine().toLowerCase();
 
-                    System.out.println("seguiras jugando?\n SI o NO\n");
-                    Scanner entrada = new Scanner(System.in);
-                    String siono = entrada.nextLine().toLowerCase();
+                            if(siono.equals("si")||siono.equals("s")){
 
-                    if(siono.equals("si")||siono.equals("s")){
+                                oportunidades = 3;
 
+                            }else if(siono.equals("no")||siono.equals("n"))
+                                System.out.println("\nnos vemos ;p");
 
-                    }else if(siono.equals("no")||siono.equals("n")){
+                        }while(oportunidades != 0);
+
                         break;
-                    }
 
-                case "2":
+                    case "2":
 
-                    System.out.println("adios");
-                    break;
-            }
-
-        }while(true);
-
+                        System.out.println("adios");
+                        break;
+                }
 
 
 
@@ -91,5 +90,7 @@ public class Numberbeta2 {
 
     }
 }
+
+
 
 
